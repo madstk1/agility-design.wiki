@@ -1,5 +1,5 @@
-Welcome to the `simplicity-design` wiki!
+Welcome to the Agility Design wiki.
 
-* [Getting Started](https://github.com/madstk1/simplicity-design/wiki/Getting-Started)
-* [Building](https://github.com/madstk1/simplicity-design/wiki/Building)
-* [Usage](https://github.com/madstk1/simplicity-design/wiki/Usage)
+* [Getting Started](https://github.com/madstk1/agility-design/wiki/Getting-Started)
+* [Building](https://github.com/madstk1/agility-design/wiki/Building)
+* [Usage](https://github.com/madstk1/agility-design/wiki/Usage)
