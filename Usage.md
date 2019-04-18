@@ -1,3 +1,52 @@
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [Foreword](#foreword)
+  - [Keywords](#keywords)
+  - [Colors](#colors)
+- [Grids / Columns](#grids--columns)
+- [Images](#images)
+- [Platforms](#platforms)
+- [Communication](#communication)
+  - [Communication Blocks](#communication-blocks)
+    - [Block Center](#block-center)
+    - [Block Shadow](#block-shadow)
+  - [Billboards](#billboards)
+- [Buttons](#buttons)
+  - [Button Styles](#button-styles)
+  - [Button Sizes](#button-sizes)
+  - [Button Groups](#button-groups)
+    - [Auto Button Groups](#auto-button-groups)
+- [Input](#input)
+  - [Input Groups](#input-groups)
+  - [Radio / Checkbox](#radio--checkbox)
+    - [Checkboxes](#checkboxes)
+    - [Radio Inputs](#radio-inputs)
+- [Alerts](#alerts)
+  - [Closable Alerts](#closable-alerts)
+- [Menus](#menus)
+- [Lists](#lists)
+  - [Active/Disabled Elements](#activedisabled-elements)
+  - [Horizontal Lists](#horizontal-lists)
+  - [With `.auto`-class](#with-auto-class)
+  - [List Colors](#list-colors)
+- [Tables](#tables)
+  - [Striped](#striped)
+  - [Hoverable](#hoverable)
+  - [Borderless](#borderless)
+- [Notifications / Badges](#notifications--badges)
+  - [Rounded Badges](#rounded-badges)
+- [Navigation](#navigation)
+  - [Navbars](#navbars)
+    - [Navbar Colors](#navbar-colors)
+    - [Navbar Sizes](#navbar-sizes)
+- [Utilities](#utilities)
+  - [Code Fields](#code-fields)
+  - [Borders](#borders)
+    - [Border Sizes](#border-sizes)
+    - [Border Colors](#border-colors)
+- [Full Examples](#full-examples)
+
 # Foreword
 
 ## Keywords
@@ -58,8 +107,8 @@ The added classes are:
 To make the website in question more flexible and responsive, some elements might need to be hidden on certain resolutions and shown on others.
 
 The aforementioned classes are:
-* `.mobile-only-[size]`: Makes an element invisible above certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
-* `.desktop-only-[size]`: Makes an element invisible under certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
+* `.mobile-only-[size]`: Makes an element invisible under certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
+* `.desktop-only-[size]`: Makes an element invisible above certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
 
 # Communication
 
@@ -284,7 +333,7 @@ The `.auto`-class can be used in conjunction with `.horizontal` to extend the wi
 </ul>
 ```
 
-## Colors
+## List Colors
 
 Colors are also available:
 * `ul.list-group.list-group-[color]`: Simply color the background of active elements with the selected color.
@@ -359,16 +408,57 @@ Navigation bars are normally used to easily navigate your website. To create a b
 </nav>
 ```
 
-### Colors
+### Navbar Colors
 
 Available colors are mentioned in the foreword.
 
-### Sizes
+### Navbar Sizes
 
 * `.navbar-small`
 * `.navbar-medium`
 * `.navbar-large`
 * `.navbar-mega`
+
+# Utilities
+
+These elements are not categorized into anything, specifically, but might still be useful.
+
+## Code Fields
+
+Code fields can be made using the following structure:
+```
+<pre class="code-field">
+    <code>
+        <!-- Code here -->
+    </code>
+</pre>
+```
+
+Every other line has been striped, by default.
+
+## Borders
+
+Re-writing simple border-styles everytime you want to test something, might be tirering. The most simple border-class: `.border`.
+
+Truncated view of `misc.css`, containing `.border`-classes.
+```
+.border {
+    border: 1px solid var(--colors-black);
+}
+```
+
+### Border Sizes
+
+There are _four_ different thicknesses of borders: small, medium, large and mega.
+
+* `.border-small`: 1px width.
+* `.border-medium`: 2px width.
+* `.border-large`: 4px width.
+* `.border-mega`: 6px width.
+
+### Border Colors
+
+All aforementioned colors from the [foreword](#colors) are available.
 
 # Full Examples
 
