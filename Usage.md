@@ -1,0 +1,375 @@
+# Foreword
+
+## Keywords
+
+The definition of after-mentioned keywords can be found here:
+* `small`: More or less than 576px, depending on the context.
+* `medium`: More or less than 766px, depending on the context.
+* `large`: More or less than 992px, depending on the context.
+* `mega`: More or less than 1200px, depending on the context.
+
+## Colors
+
+Most UI elements can be equipped with a color class. If not otherwise specified, these colors are available:
+* Black
+* White
+* Red
+* Green
+* Yellow
+* Blue
+* Magenta
+* Cyan
+
+# Grids / Columns
+
+Agility Design supports grids, as part of the main framework. This mean that you can categorize columns and elements, given a size preset. These grids will also resize, according to their size-preset and the current screen width. Currently, the available size-presets are: _small_, _medium_, _large_ and _mega_.
+
+When defining the columns of the grid, all grid sizes should add up to **12**. While it is also possible to be less than 12, it will make the grid only partially full-width. A single column of size 8, would therefore only take up 66% of the full-width.
+
+To define a grid, the following structure is used:
+
+```
+<div class="grid-[size-preset]">
+    <div class="col-[column-size]">
+        <!-- First column content -->
+    </div>
+    <div class="col-[column-size]">
+        <!-- Second column content -->
+    </div>
+    <!-- ... -->
+</div>
+```
+
+Remember to replace the highlighted fields, so that the _[size-preset]_ is either small, medium, large or mega and that _[column-size]_ is less than or equal to 12.
+
+# Images
+
+Images have also gotten multiple utility classes, to help with shapes, positioning and commenting.
+
+The added classes are:
+* `.image-rounded`: This makes the corners of the image slightly rounded (5px)
+* `.image-circle`: This makes the image into a circle - or oval, depending on the aspect-ratio of the image.
+* `.center`: While this doesn't only apply to images, it centers the image horizontally.
+* `.image-comment`: This makes a paragraph act like an image-comment. It is usually used in conjunction with `.center`
+, as it aligns the text to the center.
+
+# Platforms
+
+To make the website in question more flexible and responsive, some elements might need to be hidden on certain resolutions and shown on others.
+
+The aforementioned classes are:
+* `.mobile-only-[size]`: Makes an element invisible above certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
+* `.desktop-only-[size]`: Makes an element invisible under certain screen-widths, depending on the _size_ specified. Available sizes are: small, medium, large and mega.
+
+# Communication
+
+Certain elements are used to grab attention or to send a certain message, through visual elements.
+
+## Communication Blocks
+
+Communication Blocks are used to divide the screen into different vertical segments, depending on the screen size. If the width of the parent element and/or body is too small, the block will shrink and put the content under, instead of to the right.
+
+Communication blocks are defined, as follows:
+
+```
+<div class="communication-content-[size]">
+    <div class="communication-block">
+        <!-- Content -->
+    </div>
+</div>
+```
+
+### Block Center
+
+To put the content of the communication block in the center, add the `.communication-block-center` - in addition to `.communication-block` - to the block.
+
+### Block Shadow
+
+You can also add a block shadow, to make the block more fulfilling. Simply add the `.block-shadow` to the communication block, in addition to previously added classes.
+
+## Billboards
+
+Billboards are large containers to grab attention to certain elements. They resize themselves, when the screen width becomes too small, depending on the size-preset.
+
+```
+<div class="billboard">
+    <!-- Content -->
+</div>
+```
+# Buttons
+
+Agility Design includes an arsenal of different button styles, to suit your website's theme.
+
+## Button Styles
+
+The different button styles include:
+* `.btn-[color]`: A normal, regular button. The most basic version.
+* `.btn-outline-[color]`: Like the regular button, but with a transparent background, colored border and text.
+* `.btn-clear-[color]`: Like the outlined button, but without the surrounding border.
+* `.btn-push-[color]`: Like the regular buttons, but with a push-like effect with material design.
+
+## Button Sizes
+
+Buttons can also be specified to have other sizes.
+
+Current sizes are:
+* `.btn-small`: 12px font-size
+* `.btn-medium`: 16px font-size
+* `.btn-large`: 20px font-size
+
+The button sizes classes should be added in addition to other previously specified button classes.
+
+**Example:** To get a large outlined button: `<button class="btn btn-outline-blue btn-large">`
+
+## Button Groups
+
+Buttons can also be grouped together, to imply a bond in function. These buttons will sit close together and only have a border radius on the outer-most buttons.
+
+To create a button group, add all the buttons to a `div` with class `.btn-group`, like so:
+
+```
+<div class="btn-group">
+    <button class="btn btn-blue">First</button>
+    <button class="btn btn-blue">Second</button>
+    <button class="btn btn-blue">Third</button>
+    <button class="btn btn-blue">Fourth</button>
+</div>
+```
+
+### Auto Button Groups
+
+You can also add the `.btn-group-auto` class, to make the entire button group fit to the width of the parent element - or body width.
+
+```
+<div class="btn-group btn-group-auto">
+    <button class="btn btn-blue">First</button>
+    <button class="btn btn-blue">Second</button>
+    <button class="btn btn-blue">Third</button>
+    <button class="btn btn-blue">Fourth</button>
+</div>
+```
+
+# Input
+
+Input fields have also been styled. Simple input fields work the same, but there has also been added new functionalities.
+
+## Input Groups
+
+Currently, input groups are divided up into four parts. None of the parts, except the parent div are required.
+
+```
+-┬ div.input-group
+ ├   div.prefix
+ ├   input.input-field
+ └   div.suffix
+```
+
+The prefix and suffix can be both paragraphs, buttons, links, etc. They are not required - and the input group will style accordingly - but, can help to indicate the purpose of the text-field.
+
+For optimal visuals, it is recommended to add the appropriate classes to the `div`s and input fields.
+
+## Radio / Checkbox
+
+### Checkboxes
+
+Checkboxes are styled much like Apple's tick boxes. They should have the following structure:
+
+```
+<input id="[string0]" class="switch-input" type="checkbox">
+<label class="switch-paddle" for="[string0]">
+    <div class="switch-knob"></div>
+</label>
+```
+The value _[string0]_ should be the same for both the `input`-tag and the `label`-tag, but should not be replicated over multiple checkboxes. Else, ticking a single checkbox might trigger multiple checkboxes.
+
+### Radio Inputs
+
+Radio Inputs work much like checkboxes, but have additional values to categorize the radio groups.
+```
+<div class="switch">
+	<input id="[string0]" class="switch-input" type="radio" name="[radio-group0]">
+	<label class="switch-paddle" for="[string0]">
+		<div class="switch-knob"></div>
+	</label>
+</div>
+<div class="switch">
+	<input id="[string1]" class="switch-input" type="radio" name="[radio-group0]">
+	<label class="switch-paddle" for="[string1]">
+		<div class="switch-knob"></div>
+	</label>
+</div>
+``` 
+
+To have the same radio group, set the `name`-variable on all the appropriate `input`-tags. The `id`- and `for`-attributes should be the same for each knob, but not repeat across multiple knobs.
+
+# Alerts
+
+Alerts are usually used to notify the user of a specific action or issue. To create alerts in Agility, simply add the `.alert`-class, with an optional color class (`.alert-[color]`).
+
+```
+<div class="alert alert-red">
+    <strong>Alert! </strong>
+    You have recently visited a website that used <b>Bootstrap!</b> Switch to another site, immedietly!
+</div>
+```
+
+## Closable Alerts
+
+Alerts can also be closable, by adding a single button inside the `div.alert`-element and adding a single class.
+
+```
+<div class="alert alert-blue closable">
+    <strong>Info  </strong>
+    This alert is closable. Wow!
+    <button class="close" action="alert-close">×</button>
+</div>
+```
+
+The content inside the `button.close`-element can be changed to your liking. The 'X' merely acts as a default placeholder.
+
+# Menus
+
+To make a simple horizontal menu, simply add the `a`-links to a `div.menu`. For more flexibility, you can use some of the following classes:
+* `div.menu-auto`: Scale all elements to fit the width of the parent element.
+* `div.menu-left`: Align the menu to the left.
+* `div.menu-center`: Align the menu to the center.
+* `div.menu-right`: Align the menu to the right.
+* `div.menu-[color]`: Sets the color of the links.
+
+# Lists
+
+A simple, basic list can be made, as follows:
+```
+<ul class="list-group">
+    <li class="list-item">First item.</li>
+    <li class="list-item">Second item.</li>
+    <li class="list-item">Third item.</li>
+</ul>
+```
+
+## Active/Disabled Elements
+The `li.list-item`-element also supports active and disabled elements.
+
+Active:
+```
+    <li class="list-item active">Active.</li>
+```
+
+Disabled:
+```
+    <li class="list-item disabled">Disabled.</li>
+```
+
+## Horizontal Lists
+
+Horizontal lists can be made by appending the `.horizontal` class to the `ul.list-group`-element.
+
+```
+<ul class="list-group horizontal">
+    <li class="list-item active">First item.</li>
+    <li class="list-item">Second item.</li>
+    <li class="list-item">Third item.</li>
+</ul>
+```
+
+### With `.auto`-class
+
+The `.auto`-class can be used in conjunction with `.horizontal` to extend the width of the list.
+
+```
+<ul class="list-group horizontal auto">
+    <li class="list-item active">First item.</li>
+    <li class="list-item">Second item.</li>
+    <li class="list-item">Third item.</li>
+</ul>
+```
+
+## Colors
+
+Colors are also available:
+* `ul.list-group.list-group-[color]`: Simply color the background of active elements with the selected color.
+* `ul.list-group.list-group-clear-[color]`: Simply color the active elements with the selected color.
+
+# Tables
+
+Tables are, by default, styled with top- and bottom-borders.
+
+```
+<table class="center">
+    <caption>This caption is optional.</caption>
+    <thead>
+        <tr>
+            <th>One</th>
+            <th>Two</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Uno</td>
+            <td>Dos</td>
+	</tr>
+	<tr>
+	    <td>Ein</td>
+	    <td>Zwei</td>
+	</tr>
+    </tbody>
+</table>
+```
+
+## Striped
+
+To get a striped pattern - having a darker color, every other row - add the `.striped`-class to the `table`-element.
+
+## Hoverable
+
+Table elements can be made hoverable, by adding the `.hover`-class to the `table`-element.
+
+## Borderless
+
+If borders aren't your thing, add the `.borderless`-class to the `table`-element.
+
+# Notifications / Badges
+
+Small notifications - or badges - can be useful to attract the attention of the user, to a specific attribute of the element. Whether a given feature is "New!" or if you have unread messages.
+
+The most basic badge can be created, as such:
+```
+<span class="notification notification-[color]">Badge Content</span>
+```
+
+## Rounded Badges
+
+Sometimes, rounded badges are more applicable to use. In those cases, the setup would look like this:
+```
+<span class="notification notification-[color] rounded">Badge Content</span>
+```
+
+# Navigation
+
+## Navbars
+
+Navigation bars are normally used to easily navigate your website. To create a basic navbar, the structure would look similar to this:
+
+```
+<nav class="navbar navbar-[color] [size-preset]">
+    <img src="[IMG]" class="icon">
+    <a class="navbar-item" href="#">Link 1</a>
+    <a class="navbar-item" href="#">Link 2</a>
+    <a class="navbar-item">Text</p>
+</nav>
+```
+
+### Colors
+
+Available colors are mentioned in the foreword.
+
+### Sizes
+
+* `.navbar-small`
+* `.navbar-medium`
+* `.navbar-large`
+* `.navbar-mega`
+
+# Full Examples
+
+To see full examples of Agility Design use-cases, go to the [examples/](https://github.com/madstk1/simplicity-design/tree/master/examples)-folder.
