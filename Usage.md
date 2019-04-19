@@ -517,7 +517,9 @@ Code fields can be made using the following structure:
 ```
 <pre class="code-field">
     <code>
-        <!-- Code here -->
+        <span><!-- Line 1 --></span>
+        <span><!-- Line 2 --></span>
+        <span><!-- Line 3 --></span>
     </code>
 </pre>
 ```
