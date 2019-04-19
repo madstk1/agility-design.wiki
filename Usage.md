@@ -463,3 +463,5 @@ All aforementioned colors from the [foreword](#colors) are available.
 # Full Examples
 
 To see full examples of Agility Design use-cases, go to the [examples/](https://github.com/madstk1/simplicity-design/tree/master/examples)-folder.
+
+For visual examples, click [here.](https://madstk1.github.io/agility-design/)
