@@ -3,6 +3,7 @@
 - [Table of Contents](#table-of-contents)
 - [Foreword](#foreword)
   - [Keywords](#keywords)
+  - [Requirement Badges](#requirement-badges)
   - [Colors](#colors)
 - [Grids / Columns](#grids--columns)
 - [Images](#images)
@@ -23,7 +24,7 @@
     - [Checkboxes](#checkboxes)
     - [Radio Inputs](#radio-inputs)
 - [Alerts](#alerts)
-  - [Closable Alerts](#closable-alerts)
+  - [Closable Alerts (JS)](#closable-alerts-js)
 - [Menus](#menus)
 - [Lists](#lists)
   - [Active/Disabled Elements](#activedisabled-elements)
@@ -40,6 +41,13 @@
   - [Navbars](#navbars)
     - [Navbar Colors](#navbar-colors)
     - [Navbar Sizes](#navbar-sizes)
+- [Animations](#animations)
+  - [Simple Animations](#simple-animations)
+  - [Page Fades (JS)](#page-fades-js)
+    - [Page Fades on Leave (JS)](#page-fade-on-leave-js)
+    - [Page Fades on Load (JS)](#page-fade-on-load-js)
+  - [Animation Groups (JS)](#animation-groups-js)
+    - [Animation Group Animations (JS)](#animation-group-animations-js)
 - [Utilities](#utilities)
   - [Code Fields](#code-fields)
   - [Borders](#borders)
@@ -56,6 +64,11 @@ The definition of after-mentioned keywords can be found here:
 * `medium`: More or less than 766px, depending on the context.
 * `large`: More or less than 992px, depending on the context.
 * `mega`: More or less than 1200px, depending on the context.
+
+## Requirement Badges
+
+Some titles of following elements have certain requirements. The list goes, as follows:
+* `(JS)`: This feature requires `jQuery` and the included `agility-design.js` file to be linked.
 
 ## Colors
 
@@ -262,7 +275,7 @@ Alerts are usually used to notify the user of a specific action or issue. To cre
 </div>
 ```
 
-## Closable Alerts
+## Closable Alerts (JS)
 
 Alerts can also be closable, by adding a single button inside the `div.alert`-element and adding a single class.
 
@@ -418,6 +431,81 @@ Available colors are mentioned in the foreword.
 * `.navbar-medium`
 * `.navbar-large`
 * `.navbar-mega`
+
+# Animations
+
+Animations are also included in Agility, to make for easy manipulation of movement.
+
+## Simple Animations
+
+The most basic of animations include:
+* `.fade-from-left-on-load`: Simply fade from the left, when the page is loaded.
+* `.fade-from-top-on-load`: Simply fade from the top, when the page is loaded.
+* `.fade-from-right-on-load`: Simply fade from the right, when the page is loaded.
+* `.fade-from-bottom-on-load`: Simply fade from the bottom, when the page is loaded.
+
+To change the duration, delay or any other setting of the animation, simply override it with your own class-rules.
+
+## Page Fades (JS)
+
+It is possible to have the page fade, each time a linked is clicked and/or when the page loads. The functions can also be used in conjunction with each other. The available functions are listed below.
+
+**Note:** The class is currently only supported on the `body`-tag.
+
+**Note:** The duration of the fade is set in seconds, without the suffixed "s".
+
+### Page Fade on Leave (JS)
+```
+<body class="fade-on-leave" fade-duration="[duration]">
+    <!-- The rest of the document -->
+</body>
+```
+
+### Page Fade on Load (JS)
+```
+<body class="fade-on-load" fade-duration="[duration]">
+    <!-- The rest of the document -->
+</body>
+```
+
+## Animation Groups (JS)
+
+If you're looking for more dynamic animations, animation groups might be your answer.
+
+Animation groups delay the children's animations, depending on the index of the child. For example:
+```
+<div class="container animation-group" data-delay-initial="0.1" data-delay-incremental="0.2">
+    <div class="animate-fade-from-left">
+        <!-- Element content goes here. -->
+    </div>
+    <div class="animate-fade-from-left">
+        <!-- Element content goes here. -->
+    </div>
+    <div class="animate-fade-from-left">
+        <!-- Element content goes here. -->
+    </div>
+</div>
+```
+
+This will delay each child, depending on their index to the parent, like so: `delay = data-delay-initial + (data-delay-incremental * child_index)`
+
+In the example above, the first child will have index 0, so `delay = data-delay-initial + (data-delay-incremental * 0) = data-delay-initial`. We have set the `data-delay-initial` variable to be `0.1` and the `data-delay-incremental` variable to `0.2`.
+
+* Child 0: `delay = 0.1 + (0.2 * 0) = 0.1 seconds`
+* Child 1: `delay = 0.1 + (0.2 * 1) = 0.3 seconds`
+* Child 2: `delay = 0.1 + (0.2 * 2) = 0.5 seconds`
+* ...
+* Child _n_: `delay = 0.1 + (0.2 * n)`
+
+**Note:** Both `data-delay-initial` and `data-delay-incremental` are written in seconds, without the suffixed "s".
+
+### Animation Group Animations (JS)
+
+Current animation group animations include:
+* `.animate-fade-from-left`: Fade the element from the left, with the aforementioned delay.
+* `.animate-fade-from-top`: Fade the element from the top, with the aforementioned delay.
+* `.animate-fade-from-right`: Fade the element from the right, with the aforementioned delay.
+* `.animate-fade-from-bottom`: Fade the element from the bottom, with the aforementioned delay.
 
 # Utilities
 
