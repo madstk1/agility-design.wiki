@@ -221,9 +221,9 @@ Currently, input groups are divided up into four parts. None of the parts, excep
 
 ```
 -┬ div.input-group
- ├   div.prefix
- ├   input.input-field
- └   div.suffix
+ ├-- div.prefix
+ ├-- input.input-field
+ └-- div.suffix
 ```
 
 The prefix and suffix can be both paragraphs, buttons, links, etc. They are not required - and the input group will style accordingly - but, can help to indicate the purpose of the text-field.
@@ -413,7 +413,7 @@ Sometimes, rounded badges are more applicable to use. In those cases, the setup 
 Navigation bars are normally used to easily navigate your website. To create a basic navbar, the structure would look similar to this:
 
 ```
-<nav class="navbar navbar-[color] [size-preset]">
+<nav class="navbar navbar-[color] navbar-[size-preset]">
     <img src="[IMG]" class="icon">
     <a class="navbar-item" href="#">Link 1</a>
     <a class="navbar-item" href="#">Link 2</a>
@@ -516,11 +516,7 @@ These elements are not categorized into anything, specifically, but might still 
 Code fields can be made using the following structure:
 ```
 <pre class="code-field">
-    <code>
-        <span><!-- Line 1 --></span>
-        <span><!-- Line 2 --></span>
-        <span><!-- Line 3 --></span>
-    </code>
+<!-- Code content here -->
 </pre>
 ```
 
