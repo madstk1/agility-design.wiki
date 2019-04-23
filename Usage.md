@@ -5,6 +5,12 @@
   - [Keywords](#keywords)
   - [Requirement Badges](#requirement-badges)
   - [Colors](#colors)
+- [Containers](#containers)
+  - [Regular Containers](#regular-containers)
+  - [Title Containers](#title-containers)
+  - [Full Containers](#full-containers)
+  - [Fullscreen Containers](#fullscreen-containers)
+  - [Container Center](#container-center)
 - [Grids / Columns](#grids--columns)
 - [Images](#images)
 - [Platforms](#platforms)
@@ -43,12 +49,14 @@
     - [Navbar Sizes](#navbar-sizes)
 - [Animations](#animations)
   - [Simple Animations](#simple-animations)
-  - [Page Fades (JS)](#page-fades-js)
+  - [Page Fades (JS) (WIP)](#page-fades-js-wip)
     - [Page Fades on Leave (JS)](#page-fade-on-leave-js)
     - [Page Fades on Load (JS)](#page-fade-on-load-js)
   - [Animation Groups (JS)](#animation-groups-js)
     - [Animation Group Animations (JS)](#animation-group-animations-js)
 - [Utilities](#utilities)
+  - [Tooltips](#tooltips)
+    - [Tooltip positions](#tooltip-positions)
   - [Code Fields](#code-fields)
   - [Borders](#borders)
     - [Border Sizes](#border-sizes)
@@ -69,6 +77,7 @@ The definition of after-mentioned keywords can be found here:
 
 Some titles of following elements have certain requirements. The list goes, as follows:
 * `(JS)`: This feature requires `jQuery` and the included `agility-design.js` file to be linked.
+* `(WIP)`: This feature is still work in progress and might therefore have several bugs.
 
 ## Colors
 
@@ -81,6 +90,42 @@ Most UI elements can be equipped with a color class. If not otherwise specified,
 * Blue
 * Magenta
 * Cyan
+
+# Containers
+
+As the name suggest, containers are made to contain stuff.
+
+## Regular Containers
+
+A regular container is simply a centered `div`-tag with margins at the top and the bottom.
+
+Syntax: `div.container`
+
+## Title Containers
+
+Title containers are simply regular containers, without the centering attribute.
+
+Syntax: `div.title-container`
+
+## Full Containers
+
+Full containers are like regular containers, only that they're 100% of the screen width. So, instead of resizing according to the content, like a regular container would do.
+
+Syntax: `div.container-full`
+
+## Fullscreen Containers
+
+Fullscreen containers are usually used for title pages, as they fill up the entire screen area, without becoming fixed.
+
+Syntax: `div.container-fullscreen`
+
+## Container Center
+
+The container-center class is different from the others, as it is not a container itself, but is used in conjunction with other container classes. The container-center simply centers everything inside the container both horizontally and vertically.
+
+Syntax: `div.[container-type].container-center`
+
+Example: `div.container-fullscreen.container-center`
 
 # Grids / Columns
 
@@ -103,6 +148,15 @@ To define a grid, the following structure is used:
 ```
 
 Remember to replace the highlighted fields, so that the _[size-preset]_ is either small, medium, large or mega and that _[column-size]_ is less than or equal to 12.
+
+## Grid Alignment
+
+Grids can be aligned, if the column sizes don't equal 12. Current aligmnent classes are:
+* `.grid-align-left`: Align the grid to the left.
+* `.grid-align-center`: Align the grid to the center.
+* `.grid-align-right`: Align the grid to the right.
+* `.grid-align-justify`: Gives each column space around, and aligns the outer most columns to the sides.
+* `.grid-align-spaced`: Like justify, but also gives the outer most columns space around.
 
 # Images
 
@@ -169,6 +223,7 @@ The different button styles include:
 * `.btn-outline-[color]`: Like the regular button, but with a transparent background, colored border and text.
 * `.btn-clear-[color]`: Like the outlined button, but without the surrounding border.
 * `.btn-push-[color]`: Like the regular buttons, but with a push-like effect with material design.
+* `.btn-rounded`: Works in conjunction with other button styles. Makes the borders completely rounded.
 
 ## Button Sizes
 
@@ -446,7 +501,7 @@ The most basic of animations include:
 
 To change the duration, delay or any other setting of the animation, simply override it with your own class-rules.
 
-## Page Fades (JS)
+## Page Fades (JS) (WIP)
 
 It is possible to have the page fade, each time a linked is clicked and/or when the page loads. The functions can also be used in conjunction with each other. The available functions are listed below.
 
@@ -506,10 +561,32 @@ Current animation group animations include:
 * `.animate-fade-from-top`: Fade the element from the top, with the aforementioned delay.
 * `.animate-fade-from-right`: Fade the element from the right, with the aforementioned delay.
 * `.animate-fade-from-bottom`: Fade the element from the bottom, with the aforementioned delay.
+* `.animate-fade-in`: Fade in the element, with the aforementioned delay.
+* `.animate-fade-out`: Fade out the element, with the aforementioned delay.
 
 # Utilities
 
 These elements are not categorized into anything, specifically, but might still be useful.
+
+## Tooltips
+
+Tooltips are used to communicate a message, through selected elements. In laymans terms, it shows text when the mouse is hovering above.
+
+To create a tooltip, follow the structure below:
+```
+<div class="tooltip tooltip-[position]">
+    <!-- Elements that create the tooltip -->
+    <p class="tooltip-text">[tooltip-text]</p>
+</div>
+```
+
+### Tooltip Positions
+
+Current tooltip positions are:
+* `tooltop-top`: Display the tooltip above the element.
+* `tooltop-right`: Display the tooltip to the right of the element.
+* `tooltop-left`: Display the tooltip to the left of the element.
+* `tooltop-bottom`: Display the tooltip below the element.
 
 ## Code Fields
 
