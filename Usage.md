@@ -44,7 +44,7 @@
 - [Notifications / Badges](#notifications--badges)
   - [Rounded Badges](#rounded-badges)
 - [Navigation](#navigation)
-  - [Navbars](#navbars)
+  - [Navbars (OBS)](#navbars-obs)
     - [Navbar Colors](#navbar-colors)
     - [Navbar Sizes](#navbar-sizes)
 - [Animations](#animations)
@@ -78,6 +78,7 @@ The definition of after-mentioned keywords can be found here:
 Some titles of following elements have certain requirements. The list goes, as follows:
 * `(JS)`: This feature requires `jQuery` and the included `agility-design.js` file to be linked.
 * `(WIP)`: This feature is still work in progress and might therefore have several bugs.
+* `(OBS)`: This feature is obselete and will be removed in a future release.
 
 ## Colors
 
@@ -463,7 +464,7 @@ Sometimes, rounded badges are more applicable to use. In those cases, the setup 
 
 # Navigation
 
-## Navbars
+## Navbars (OBS)
 
 Navigation bars are normally used to easily navigate your website. To create a basic navbar, the structure would look similar to this:
 
